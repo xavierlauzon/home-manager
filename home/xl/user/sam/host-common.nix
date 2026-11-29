@@ -78,6 +78,12 @@
     exec ${pkgs.forgejo-mcp}/bin/forgejo-mcp -transport stdio -url https://git.lauzon.xyz "$@"
   '';
 
+  # magnet-dl — turn a btih info-hash (40-char hex or 32-char base32) into a
+  # magnet link and download it with aria2c; full magnet: URIs pass through.
+  # The body lives in ./magnet-dl.sh so the bash ${...} expansions don't fight
+  # nix's indented-string interpolation.
+  magnetDl = pkgs.writeShellScriptBin "magnet-dl" (builtins.readFile ./magnet-dl.sh);
+
   # Steam launcher that hides the host's virtual network interfaces (Docker
   # bridges, ZeroTier links) from the game. Ghost Recon Breakpoint's protection
   # crashes seconds after launch when it sees them (recurring ProtonDB report,
@@ -400,6 +406,10 @@ in
         pkgs.gamescope
         pkgs.gamemode
         steamNsWrapper
+        # Torrenting: hash -> magnet downloader + its aria2c backend
+        # (sam prefers torrent transfer; see ./magnet-dl.sh for usage).
+        pkgs.aria2
+        magnetDl
       ]
       # Sam's opinionated OpenCode MCP servers. These are scoped to sam's
       # workstation hosts: komodo is built from a local source path that only
