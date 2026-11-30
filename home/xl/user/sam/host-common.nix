@@ -399,12 +399,18 @@ in
     #   gamemode — on-demand perf mode. Works as a plain package; CPU-governor
     #     control additionally needs the NixOS-side programs.gamemode.enable
     #     (system config lives outside this repo).
+    #   umu-launcher — run Windows exes under Proton outside Steam (BSG/EFT
+    #     launcher + the SPT game client; PROTONPATH points at GE-Proton).
+    #   dotnet-aspnetcore_10 — native runtime for SPT 4.1's Linux server and
+    #     launcher (Single Player Tarkov; install lives in ~/Games/spt).
     home.packages =
       [
         pkgs.protontricks
         pkgs.passt
         pkgs.gamescope
         pkgs.gamemode
+        pkgs.umu-launcher
+        pkgs.dotnet-aspnetcore_10
         steamNsWrapper
         # Torrenting: hash -> magnet downloader + its aria2c backend
         # (sam prefers torrent transfer; see ./magnet-dl.sh for usage).
