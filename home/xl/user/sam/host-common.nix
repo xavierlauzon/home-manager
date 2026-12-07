@@ -185,6 +185,17 @@ in
         model:
           provider: custom:lauzon
           default: deepseek-v4-flash
+        agent:
+          # DeepSeek V4.1's vLLM chat template only accepts reasoning_effort of
+          # low/high/xhigh/max (or an integer 1-100) in chat_template_kwargs;
+          # Hermes' default `medium` 400s the whole request via the LiteLLM
+          # gateway. Hermes v0.23 has no config knob to declare a custom
+          # provider's supported level set (clamping exists only for built-in
+          # model families), so pin a level the template accepts. `low` is the
+          # cheapest accepted tier; raise to high/xhigh/max per-session with
+          # /reasoning when a task needs deeper thinking.
+          reasoning_overrides:
+            deepseek-v4-flash: low
         # The Lauzon gateway models are pinned at a 1M context window, so the
         # default 0.50 compaction threshold (compact at 500k) is far too eager.
         # Raise it to 0.90 so we compact at 900k, leaving a safety margin for
