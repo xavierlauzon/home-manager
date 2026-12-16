@@ -315,6 +315,11 @@ in
           forgejo:
             command: "${forgejoMcpWrapper}/bin/forgejo-mcp"
             timeout: 60
+          # Mantine UI docs (official @mantine/mcp-server). stdio; fetches the
+          # docs index from https://mantine.dev/mcp at runtime — no secret.
+          mantine:
+            command: "${pkgs.mantine-mcp}/bin/mcp-server"
+            timeout: 60
       '';
     };
 
