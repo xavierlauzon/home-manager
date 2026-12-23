@@ -86,7 +86,12 @@ with lib;
       name = "Arctis Sound Manager";
       genericName = "Arctis headset control";
       comment = "Mixer, Sonar EQ and surround for SteelSeries Arctis headsets";
-      exec = "${asm}/bin/asm-gui";
+      # --no-enforce-systemd: bare `asm-gui` tries to rewrite
+      # ~/.config/systemd/user/arctis-manager.service before handing off to
+      # the running tray instance, which crashes on the read-only HM symlink
+      # ("Read-only file system") — the launcher icon would silently do
+      # nothing. The unit is owned by this module, so opting out is correct.
+      exec = "${asm}/bin/asm-gui --no-enforce-systemd";
       icon = "arctis-manager";
       categories = [ "Audio" "Utility" ];
       terminal = false;
