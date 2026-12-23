@@ -92,16 +92,44 @@ with lib;
       terminal = false;
     };
 
-    # PipeWire's filter-chain.service is a system unit in /etc/systemd/user;
-    # its LADSPA_PATH only holds pipewire's own (empty) plugin env. A drop-in
-    # in ~/.config/systemd/user wins and puts the Sonar plugins on the path
-    # the daemon's generated filter-chain configs reference by name.
-    xdg.configFile."systemd/user/filter-chain.service.d/ladspa.conf".text = ''
-      [Service]
-      Environment="LADSPA_PATH=${ladspaPath}"
-    '';
-
     systemd.user.services = {
+      # PipeWire's filter-chain.service comes from the NixOS module in
+      # /etc/systemd/user with LADSPA_PATH set to pipewire's own (empty)
+      # plugin env. A ~/.config drop-in cannot widen it: the unit's own
+      # drop-in is applied after ours and wins on a duplicate Environment=
+      # key (verified: systemctl --user show filter-chain). So mirror the
+      # system unit here (same content, same pipewire store path on this
+      # host) with the Sonar plugins on LADSPA_PATH — the daemon's generated
+      # filter-chain configs reference them by name (sc4m_1916, plate_1423,
+      # gate_1410, librnnoise_ladspa).
+      filter-chain = {
+        Unit = {
+          Description = "PipeWire filter chain daemon";
+          After = [
+            "pipewire.service"
+            "pipewire-session-manager.service"
+          ];
+          BindsTo = [ "pipewire.service" ];
+        };
+        Service = {
+          Environment = [ "LADSPA_PATH=${ladspaPath}" ];
+          ExecStart = "${pkgs.pipewire}/bin/pipewire -c filter-chain.conf";
+          Type = "simple";
+          Restart = "on-failure";
+          Slice = "session.slice";
+          LockPersonality = true;
+          MemoryDenyWriteExecute = true;
+          NoNewPrivileges = true;
+          RestrictNamespaces = true;
+          SystemCallArchitectures = "native";
+          SystemCallFilter = [ "@system-service" ];
+        };
+        Install = {
+          Also = [ "pipewire.socket" ];
+          WantedBy = [ "default.target" ];
+        };
+      };
+
       arctis-firstrun-seed = {
         Unit = {
           Description = "Seed default Arctis HRIR + mark setup done (if absent)";
