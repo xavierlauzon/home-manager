@@ -672,6 +672,7 @@
     },
     "root": {
       "inputs": {
+        "arctis-sound-manager": "arctis-sound-manager",
         "catppuccin": "catppuccin",
         "catppuccin-vsc": "catppuccin-vsc",
         "comma": "comma",
@@ -847,6 +848,22 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixos-vscode-server",
+        "type": "github"
+      }
+    },
+    "arctis-sound-manager": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797952673,
+        "narHash": "sha256-FsfetMiiL7w2TcQD070Opy4QjQ1qsBwfYE+96lpAsH0=",
+        "owner": "loteran",
+        "repo": "Arctis-Sound-Manager",
+        "rev": "57db0d81a122814b406c71db0cf66f55c4cb2f5d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "loteran",
+        "repo": "Arctis-Sound-Manager",
         "type": "github"
       }
     }

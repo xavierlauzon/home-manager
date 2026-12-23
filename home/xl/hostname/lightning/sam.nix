@@ -14,6 +14,11 @@
 
   host.home.applications.obsidian.enable = true;
 
+  # SteelSeries GG replacement for sam's Arctis headset (War Thunder Sonar
+  # preset lives here). Root-level udev rules + /usr/lib/ladspa symlink are
+  # in nixos/arctis-sound-manager.nix — lightning's NixOS config is xavier's.
+  host.home.applications.arctis-sound-manager.enable = true;
+
   # Sunshine is NOT used on lightning. `user/sam/host-default.nix` enables it for
   # the shared workstation profile, but here its VAAPI encoder probe selects
   # av1_vaapi on the RX 7900 XTX (VCN4), which wedges the GPU (UTCL2 mapping
