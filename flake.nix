@@ -63,6 +63,13 @@
     catppuccin-vsc.url = "https://flakehub.com/f/catppuccin/vscode/*.tar.gz";
     vscode-server.url = "github:nix-community/nixos-vscode-server";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    # Arctis Sound Manager (GG/Sonar replacement for SteelSeries Arctis
+    # headsets over PipeWire). Plain source tree, not a flake input: the
+    # GUI module calls the repo's nix/package.nix directly with our pkgs.
+    arctis-sound-manager = {
+      url = "github:loteran/Arctis-Sound-Manager";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, nixpkgs-stable, nixpkgs-unstable, flake-utils, home-manager-stable, home-manager-unstable, catppuccin, ... }@inputs:
