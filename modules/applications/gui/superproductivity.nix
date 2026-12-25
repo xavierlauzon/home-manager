@@ -25,7 +25,7 @@ in
     config = mkIf cfg.enable {
       home = {
         packages = with pkgs; [
-          superproductivity
+          unstable.super-productivity
         ];
       };
 
@@ -39,7 +39,7 @@ in
 
         Service = {
           Type = "exec";
-          ExecStart = "${pkgs.superproductivity}/bin/superproductivity";
+          ExecStart = "${pkgs.unstable.super-productivity}/bin/superproductivity";
           Restart = "on-failure";
           Slice = "app-graphical.slice";
         };

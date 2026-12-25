@@ -6,5 +6,4 @@ pkgs: {
   mantine-mcp = pkgs.callPackage ./mantine-mcp {};
   litellm-admin-mcp = pkgs.callPackage ./litellm-admin-mcp {};
   proton-mail-bridge-client = pkgs.callPackage ./proton-mail-bridge-client {};
-  superproductivity = pkgs.callPackage ./superproductivity {};
 }
